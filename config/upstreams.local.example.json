@@ -1,7 +1,8 @@
 {
   "publish": {
     "base_url": "https://tv.xigeer.xyz/app",
-    "mirror_dir": "lines/mirror"
+    "mirror_dir": "lines/mirror",
+    "mirror_download": false
   },
   "dead_keys": [
     "js_dead"

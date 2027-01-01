@@ -10,7 +10,9 @@ def test_pipeline(tmp_path=None):
     assert "lives" not in line                     # empty lives removed
     assert "raw.githubusercontent.com" not in json.dumps(line)  # mirrored
     duo=json.loads((out/"duocang.json").read_text(encoding="utf-8"))
-    assert duo[0]["name"]==duo[0]["sourceName"] and "2站" in duo[0]["name"]
+    assert set(duo)=={"storeHouse","urls"} and len(duo["storeHouse"])==1
+    assert duo["storeHouse"][0]["name"]=="示例线"  # name preserved, no count suffix
+    assert duo["storeHouse"][0]["url"].endswith("/lines/line_example.json")
     subprocess.run([sys.executable,"scripts/validate_config.py",str(out/"duocang.json"),str(out/"lines/line_example.json")],cwd=root,check=True)
     print("pipeline test ok")
 if __name__=="__main__": test_pipeline()

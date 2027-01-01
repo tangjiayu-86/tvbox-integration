@@ -3,7 +3,7 @@
 
 Each line_*.json becomes one warehouse entry; display name comes from
 --names mapping file (JSON: {"line_example.json": "示例线"}) or filename.
-Station count is appended from sites length when name has no count suffix.
+Names are preserved exactly; output is production {storeHouse, urls} structure.
 """
 import argparse
 import json
@@ -23,12 +23,10 @@ def main() -> int:
     for line_file in sorted(Path(args.lines).glob("line_*.json")):
         data = json.loads(line_file.read_text(encoding="utf-8"))
         count = len(data.get("sites", []))
-        name = names.get(line_file.name, line_file.stem)
-        if "站）" not in name:
-            name = f"{name}（{count}站）"
+        name = names.get(line_file.name, line_file.stem)  # preserved exactly
         url = f"{args.base_url.rstrip('/')}/lines/{line_file.name}"
         entries.append({"name": name, "url": url, "sourceName": name, "sourceUrl": url})
-    Path(args.out).write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    Path(args.out).write_text(json.dumps({"storeHouse": entries, "urls": entries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {len(entries)} line(s)")
     return 0
 

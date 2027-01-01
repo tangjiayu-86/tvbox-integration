@@ -9,21 +9,36 @@ Checks (from production lessons):
 - site keys unique within a line
 """
 import json
+import re
 import sys
 from pathlib import Path
+from typing import List
 
 
-def check(path: Path) -> list[str]:
-    errors: list[str] = []
+def check(path: Path) -> List[str]:
+    errors: List[str] = []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
         return [f"{path}: JSON parse failed: {e}"]
     text = path.read_text(encoding="utf-8")
-    if "raw.githubusercontent.com" in text:
+    # direct or proxy-prefixed raw fetch URLs must be mirrored;
+    # bare "raw.githubusercontent.com" in hosts/proxy domain lists is not a fetch URL
+    if re.search(r"https://(?:[^\s\"\'/]+/(?:https?:/+)?)?raw\.githubusercontent\.com/", text):
         errors.append(f"{path}: raw.githubusercontent.com reference not mirrored")
-    if isinstance(data, list):  # duocang
-        for i, item in enumerate(data):
+    entries = None
+    if isinstance(data, list):  # legacy bare-array duocang
+        entries = data
+    elif isinstance(data, dict) and "storeHouse" in data:
+        entries = []
+        for section in ("storeHouse", "urls"):
+            sec = data.get(section)
+            if not isinstance(sec, list) or not sec:
+                errors.append(f"{path}: {section} missing or empty")
+            else:
+                entries.extend(sec)
+    if entries is not None:
+        for i, item in enumerate(entries):
             for field in ("name", "url", "sourceName", "sourceUrl"):
                 if not item.get(field):
                     errors.append(f"{path}[{i}]: missing {field}")
@@ -38,11 +53,11 @@ def check(path: Path) -> list[str]:
     return errors
 
 
-def main(argv: list[str]) -> int:
+def main(argv: List[str]) -> int:
     if not argv:
         print(__doc__)
         return 2
-    all_errors: list[str] = []
+    all_errors: List[str] = []
     for arg in argv:
         all_errors.extend(check(Path(arg)))
     for err in all_errors:
