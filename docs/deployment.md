@@ -30,6 +30,7 @@ cp config/upstreams.example.json config/upstreams.json
 ## 3. 同步流水线
 
 ```bash
+python3 scripts/pipeline.py --config config/upstreams.json --out-dir build/app  # 拉取→判定→镜像改写→过滤→发布
 python3 scripts/healthcheck.py --config config/upstreams.json --out report.json
 python3 scripts/validate_config.py lines/*.json
 python3 scripts/build_duocang.py --lines lines/ --out app/duocang.json

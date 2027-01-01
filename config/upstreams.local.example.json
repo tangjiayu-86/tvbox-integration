@@ -1,0 +1,19 @@
+{
+  "publish": {
+    "base_url": "https://tv.xigeer.xyz/app",
+    "mirror_dir": "lines/mirror"
+  },
+  "dead_keys": [
+    "js_dead"
+  ],
+  "upstreams": [
+    {
+      "enabled": true,
+      "id": "example",
+      "kind": "line",
+      "name": "示例线",
+      "pinned_position": 1,
+      "source": "examples/upstream_line.json"
+    }
+  ]
+}

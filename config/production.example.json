@@ -1,0 +1,43 @@
+{
+  "comment": "现行生产多仓61线对齐示例（公开地址，无凭据）；完整线表以 duocang.json 为准",
+  "duocang": "https://tv.xigeer.xyz/app/duocang.json",
+  "total_lines": 61,
+  "pinned": [
+    {
+      "position": 1,
+      "name": "黄果短剧"
+    },
+    {
+      "position": 2,
+      "name": "红果短剧"
+    },
+    {
+      "position": 3,
+      "name": "OmniBox精选",
+      "sites": 75
+    },
+    {
+      "position": 4,
+      "name": "drpyS精选",
+      "sites": 140
+    },
+    {
+      "position": 5,
+      "name": "PY综合源·自选",
+      "sites": 194,
+      "url": "https://tv.xigeer.xyz/app/lines/line_py400.json"
+    },
+    {
+      "position": 6,
+      "name": "PY新包·自选",
+      "sites": 51,
+      "url": "https://tv.xigeer.xyz/app/lines/line_py635.json"
+    },
+    {
+      "position": 7,
+      "name": "TVBox1精选",
+      "sites": 422,
+      "url": "https://tv.xigeer.xyz/app/lines/line_tvbox1.json"
+    }
+  ]
+}

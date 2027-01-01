@@ -1,0 +1,24 @@
+{
+  "spider": "https://raw.githubusercontent.com/example/repo/main/spider.jar;md5;abc",
+  "sites": [
+    {
+      "key": "cms_ok",
+      "name": "示例CMS",
+      "type": 1,
+      "api": "https://example.com/api.php/provide/vod/"
+    },
+    {
+      "key": "js_dead",
+      "name": "死JS",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/example/repo/main/dead.js"
+    },
+    {
+      "key": "csp_x",
+      "name": "示例CSP",
+      "type": 3,
+      "api": "csp_X"
+    }
+  ],
+  "lives": []
+}

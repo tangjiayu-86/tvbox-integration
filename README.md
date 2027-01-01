@@ -78,6 +78,7 @@ tvbox-integration/
 ├── examples/
 │   └── line.example.json      # 单线 TVBox 配置示例
 ├── scripts/
+│   ├── pipeline.py            # 同步管线：拉取→判定→镜像改写→过滤→发布
 │   ├── validate_config.py     # 配置静态校验（空 lives/raw 残留/双字段）
 │   ├── build_duocang.py       # 由线表生成 duocang.json
 │   └── healthcheck.py         # 逐站健康检查骨架（实拉播放流判定）
@@ -89,6 +90,8 @@ tvbox-integration/
 ## 快速验证（本地）
 
 ```bash
+python3 scripts/pipeline.py --config config/upstreams.local.example.json --out-dir build/app
+python3 tests/test_pipeline.py
 python3 scripts/validate_config.py api/duocang.example.json examples/line.example.json
 python3 scripts/build_duocang.py --help
 python3 scripts/healthcheck.py --help
