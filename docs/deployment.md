@@ -66,3 +66,18 @@ python3 scripts/build_duocang.py --lines lines/ --out app/duocang.json
 - 每次发布备份：`duocang.json`、`lines/`、后台线表、过滤规则；
 - 异常先回滚上一版再排查；死站清单与镜像映射持久化，防每日重建回退；
 - 域名/证书到期前 30 天提醒，提醒前先实查是否已续费/自动续期。
+
+## 7. 生产切入（已落地示例，2027-01-01）
+
+在既有每日链（健康检查→重建→过滤→后台同步）中，过滤与后台同步之间
+插入管线发布步（Asia/Shanghai 13:00）：
+
+```cron
+0 13 * * *  cd /opt/tvbox-integration && flock -xn /tmp/tvbox_integration_publish.lock python3 scripts/publish_production.py >> /opt/tvbox-integration/publish.log 2>&1
+```
+
+`publish_production.py` 从现行 `duocang.json` 生成上游配置，管线输出到
+暂存目录，校验线数/名称/地址/顺序、逐线站数、空 lives、镜像文件齐全
+后才原子发布（镜像→单线→duocang）；任一校验失败退出且不碰生产，
+每日链保留过滤步输出。切入前备份 duocang/lines/crontab/后台线表，
+回滚脚本恢复四者并重跑后台同步。

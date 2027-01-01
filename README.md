@@ -79,6 +79,7 @@ tvbox-integration/
 │   └── line.example.json      # 单线 TVBox 配置示例
 ├── scripts/
 │   ├── pipeline.py            # 同步管线：拉取→判定→镜像改写→过滤→发布
+│   ├── publish_production.py  # 生产发布步：校验与生产一致才原子发布，失败不碰生产
 │   ├── validate_config.py     # 配置静态校验（空 lives/raw 残留/双字段）
 │   ├── build_duocang.py       # 由线表生成 duocang.json
 │   └── healthcheck.py         # 逐站健康检查骨架（实拉播放流判定）
