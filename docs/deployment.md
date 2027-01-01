@@ -81,3 +81,28 @@ python3 scripts/build_duocang.py --lines lines/ --out app/duocang.json
 后才原子发布（镜像→单线→duocang）；任一校验失败退出且不碰生产，
 每日链保留过滤步输出。切入前备份 duocang/lines/crontab/后台线表，
 回滚脚本恢复四者并重跑后台同步。
+
+## 8. 三仓自动同步上游（已落地，2027-01-01）
+
+`scripts/upstream_sync.py` 每日 13:02（Asia/Shanghai，服务器 UTC 05:02）
+在管线发布（13:00）之后、后台同步（13:05）之前运行：
+
+```cron
+2 5 * * *  cd /opt/tvbox-integration && flock -xn /tmp/tvbox_upstream_sync.lock timeout 900 python3 scripts/upstream_sync.py --apply >> /opt/tvbox-integration/upstream_sync.log 2>&1
+```
+
+- youhunwl/TVAPP：解析 README 接口源索引为候选池（Apache-2.0，注明来源）；
+- qist/tvbox：README 配置表仅作 URL 引用（无许可证，不复制/不镜像其
+  jar/js/py/配置本体），只探测其中事实性 CMS 站点端点；
+- litan1016/spider-craft：同步质量门禁文档哈希/版本（MIT，注明来源），
+  不贡献源站；
+- 三仓以 `git ls-remote` 检测 commit 变化，候选配置逐个拉取判定：
+  404/410 确认死剔除，403/超时/解析失败保留不确定下轮复测；
+- CMS 站逐站实拉（列表→播放地址→清单→首分片）证明可播才入本站
+  `line_upstream_sync.json`（上游同步精选），与生产已有站去重；
+  js/csp/py 标不确定保留登记，不冒充可播、不整类入仓；
+- 入仓线无 raw 引用（无需镜像第三方本体）；报告发布为
+  `lines/upstream_report.json`。证明站 <5 或大面积失败时不发布、
+  保留上一版。每次发布备份 duocang 与旧线到
+  `/opt/tvbox-integration/backups/upstream_<时间>/`；回滚为恢复备份
+  duocang、删 cron 该行、重跑后台同步。
