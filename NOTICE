@@ -1,0 +1,24 @@
+tvbox-integration (tvbox-集成)
+Copyright (c) the tvbox-integration contributors.
+
+This product integrates, at interface level only, ideas and public
+interfaces from the following upstream projects. No third-party APK,
+jar, or media content is redistributed in this repository.
+
+- youhunwl/TVAPP — https://github.com/youhunwl/TVAPP
+  Apache License 2.0. Used as an interface-source discovery index.
+  Third-party APKs collected there remain under their own authors' rights.
+
+- qist/tvbox — https://github.com/qist/tvbox
+  No license declared by its author; all rights reserved by default.
+  This project does not copy its jar/js/py/config contents; it only
+  follows the public TVBox configuration format and references upstream
+  addresses at interface level, with attribution. Removal on request.
+
+- litan1016/spider-craft — https://github.com/litan1016/spider-craft
+  MIT License. Quality-gate methods (true-stream verification,
+  regression checks) are adopted with attribution; any copied code
+  retains its MIT copyright and permission notice.
+
+Media content reachable through configured sources belongs to its
+respective rights holders. Personal learning / own-device use only.
